@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SemioCrop - Inovação Biológica para a Proteção Inteligente do Campo.">
+    <title>SemioCrop - Manejo Sustentável</title>
+    
+    <style>
+        /* CSS Variables - Paleta Biotecnológica */
+        :root {
+            --primary: #1b4332;
+            --secondary: #2d6a4f;
+            --accent: #52b788;
+            --light-bg: #f4f9f4;
+            --card-bg: #ffffff;
+            --text-dark: #212529;
+            --text-muted: #555555;
+            --white: #ffffff;
+            --radius: 12px;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Standard Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--light-bg);
+        }
+
+        /* Typography & Utilities */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* 1. Hero Header */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* 2. Mensagem de Impacto / Sobre Nós */
+        .about {
+            padding: 4rem 1.5rem;
+            text-align: center;
+            background-color: var(--white);
+        }
+
+        .about blockquote {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--secondary);
+            max-width: 850px;
+            margin: 0 auto;
+            border-left: 4px solid var(--accent);
+            padding-left: 1.5rem;
+            text-align: left;
+        }
+
+        /* 3. Pilares de Soluções (Cards) */
+        .pillars {
+            padding: 4rem 1.5rem;
+        }
+
+        .pillars h2, .metrics h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 2.5rem;
+            font-size: 2rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--accent);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* 4. Destaque de Resultados (Métricas) */
+        .metrics {
+            background-color: var(--white);
+            padding: 4rem 1.5rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .metric-item {
+            background-color: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .metric-item strong {
+            display: block;
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .metric-item span {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* 5. Call to Action (CTA) */
+        .cta {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 1.5rem;
+        }
+
+        .cta h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-cta {
+            background-color: var(--accent);
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-cta:hover {
+            background-color: #74c69d;
+            transform: scale(1.03);
+        }
+
+        /* Footer simples */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: var(--primary);
+            color: var(--white);
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Modal Interativo */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero" role="banner">
+        <div class="container">
+            <h1>Inovação Biológica para a Proteção Inteligente do Campo</h1>
+            <p>Desenvolvemos soluções sustentáveis baseadas na natureza para o manejo eficiente de pragas e o aumento da produtividade agrícola.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="about" aria-labelledby="about-title">
+            <div class="container">
+                <h2 id="about-title" class="visually-hidden" style="display:none;">Sobre Nossa Missão</h2>
+                <blockquote>
+                    "Na vanguarda da biotecnologia agrícola, nossa missão é transformar o manejo de cultivos. Unimos ciência avançada e respeito ao meio ambiente para oferecer tecnologias limpas que garantem alimentos mais seguros e lavouras mais fortes."
+                </blockquote>
+            </div>
+        </section>
+
+        <section class="pillars container" aria-labelledby="pillars-title">
+            <h2 id="pillars-title">Nossos Pilares de Soluções</h2>
+            <div class="cards-grid">
+                
+                <article class="card">
+                    <span class="card-icon" aria-hidden="true">🧪</span>
+                    <h3>Tecnologia em Feromônios</h3>
+                    <p>Utilização de semioquímicos para o controle comportamental de pragas. Uma abordagem de alta precisão que atua sem agredir os insetos polinizadores nem o ecossistema.</p>
+                </article>
+
+                <article class="card">
+                    <span class="card-icon" aria-hidden="true">🪲</span>
+                    <h3>Manejo Biológico Integrado</h3>
+                    <p>Integração de agentes naturais e microorganismos para restaurar o equilíbrio ecológico na lavoura, reduzindo gradativamente a dependência de insumos químicos.</p>
+                </article>
+
+                <article class="card">
+                    <span class="card-icon" aria-hidden="true">🍃</span>
+                    <h3>Produtividade com Resíduo Zero</h3>
+                    <p>Soluções formuladas para elevar o rendimento por hectare, garantindo que o produto final chegue ao consumidor livre de resíduos indesejados.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="metrics" aria-labelledby="metrics-title">
+            <div class="container">
+                <h2 id="metrics-title">Métricas de Impacto</h2>
+                <div class="metrics-grid">
+                    
+                    <div class="metric-item">
+                        <strong>Redução do Impacto Ambiental</strong>
+                        <span>Diminuição significativa no uso de defensivos sintéticos.</span>
+                    </div>
+
+                    <div class="metric-item">
+                        <strong>Preservação da Biodiversidade</strong>
+                        <span>Proteção da fauna benéfica e da saúde do solo.</span>
+                    </div>
+
+                    <div class="metric-item">
+                        <strong>Eficiência Operacional</strong>
+                        <span>Alta performance no controle fitossanitário.</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="cta" aria-labelledby="cta-title">
+            <div class="container">
+                <h2 id="cta-title">Quer transformar o manejo da sua lavoura com inovação biológica?</h2>
+                <button class="btn-cta" id="btnContact">Fale com um Especialista em Manejo Sustentável</button>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <button class="modal-close" id="btnCloseModal" aria-label="Fechar">&times;</button>
+            <h3 id="modalTitle" style="color: var(--primary); margin-bottom: 1rem;">Fale com a SemioCrop</h3>
+            <p style="margin-bottom: 1rem; color: var(--text-muted);">Obrigado pelo interesse em transformar sua lavoura!</p>
+            <p>Em breve um de nossos engenheiros agrônomos entrará em contato.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 SemioCrop - Tecnologias Agrícolas Sustentáveis.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnContact = document.getElementById('btnContact');
+            const btnCloseModal = document.getElementById('btnCloseModal');
+            const modal = document.getElementById('contactModal');
+
+            // Abrir Modal
+            btnContact.addEventListener('click', () => {
+                modal.style.display = 'flex';
+            });
+
+            // Fechar Modal
+            btnCloseModal.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            // Fechar clicando fora do modal
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
